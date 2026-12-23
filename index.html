@@ -264,7 +264,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     <button class="btn primary block" id="auSubmit">登录</button>
     <div class="switch">还没有账号?<span class="link" id="auToggle"> 注册一个</span></div>
     <div style="margin-top:14px;font-size:11px;color:#bbb;text-align:center">数据存于云端 · 换设备也能用</div>
-    <div style="margin-top:6px;font-size:11px;color:#ccc;text-align:center">v30</div>
+    <div style="margin-top:6px;font-size:11px;color:#ccc;text-align:center">v31</div>
   </div>
 </div>
 
@@ -895,7 +895,8 @@ function render(){
     const thumb=it.image_url?`<img src="${esc(thumbPathOf(it.image_url))}" data-full="${esc(it.image_url)}" loading="lazy" decoding="async" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.full;}">`:emoji;
     const sub=isCount?`已用 ${it.use_count||0} 次`:`已用 ${daysSince(it.purchase_date)} 天`;
     const ym=yearMonth(it.purchase_date);
-    const meta=[it.category||'未分类',it.kind,ym,sub].filter(Boolean).map(esc).join(' · ');
+    // meta 行不显示一级类别(品类),只留种类/购买年月/已用,避免单行省略被截断
+    const meta=[it.kind,ym,sub].filter(Boolean).map(esc).join(' · ');
     const using=it.status!=='idle';
     const costLabel=isCount?'单次成本':'日均成本';
     const unit=isCount?'/次':'/天';
